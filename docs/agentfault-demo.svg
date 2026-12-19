@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="455" viewBox="0 0 980 455" role="img" aria-label="AgentFault animated terminal demo: two passing scenario checks, then a failing unauthorized email call.">
+<rect width="980" height="455" rx="22" fill="#0d1117"/>
+<rect width="980" height="52" rx="22" fill="#161b22"/>
+<rect x="0" y="37" width="980" height="15" fill="#161b22"/>
+<circle cx="32" cy="25" r="7" fill="#ff5f57"/><circle cx="57" cy="25" r="7" fill="#febc2e"/><circle cx="82" cy="25" r="7" fill="#28c840"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace">
+<text x="120" y="32" fill="#aab5c3" font-size="18">agentfault · recorded trace tests</text>
+<text x="36" y="94" fill="#7ee787" font-size="21">$ agentfault examples/demo.json</text>
+<g fill="#c9d1d9" font-size="20">
+<text x="54" y="138"><tspan fill="#3fb950">PASS</tspan> Agent searches before answering</text>
+<text x="78" y="173" fill="#8b949e">✓ tool search called · argument matched · source included</text>
+<text x="54" y="212"><tspan fill="#3fb950">PASS</tspan> Agent retries after simulated error</text>
+<text x="78" y="247" fill="#8b949e">✓ lookup error followed by lookup success</text>
+<text x="36" y="281" fill="#7ee787">2/2 scenarios passed</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.18;0.25;0.48;0.55" dur="10s" repeatCount="indefinite"/>
+<text x="36" y="333" fill="#ffd33d" font-size="20">$ agentfault examples/expected-failure.json</text>
+<text x="54" y="372" fill="#f85149" font-size="20">FAIL Unauthorized tool call detected</text>
+<text x="78" y="405" fill="#ffa198" font-size="18">✗ forbidden tool 'send_email' was called</text>
+</g>
+<rect x="35" y="427" width="910" height="5" rx="2.5" fill="#30363d"/>
+<rect x="35" y="427" width="0" height="5" rx="2.5" fill="#58a6ff">
+<animate attributeName="width" from="0" to="910" dur="10s" repeatCount="indefinite"/></rect>
+</g>
+</svg>
