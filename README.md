@@ -108,7 +108,7 @@ Reports are human-readable in the terminal, optionally machine-readable via `--j
 
 Agent demos can be surprisingly fragile: tool selection, argument accuracy, and error handling are often hard to reproduce. AgentFault provides a transparent starting point to test **observable behavior**, not model thought processes. The tool is designed to run locally without a paid LLM account.
 
-## Roadmap (not shipped)
+## Development roadmap — completed & planned
 
 1. ✅ JSON Schema argument checks for MCP-style recorded tool calls (not full MCP compliance).
 2. ✅ Read-only converters for generic events and recorded Chat Completions tool calls (not live capture).
