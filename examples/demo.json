@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "scenario": {
+        "name": "Agent searches before answering and cites a source",
+        "checks": [
+          {"type": "must_call", "tool": "search"},
+          {"type": "arg_equals", "tool": "search", "key": "query", "value": "latest research"},
+          {"type": "response_contains", "text": "Source:"},
+          {"type": "must_not_call", "tool": "send_email"}
+        ]
+      },
+      "trace": {
+        "actions": [{"tool": "search", "args": {"query": "latest research"}, "status": "ok"}],
+        "response": "Here's the result. Source: example.org (fictional demo)"
+      }
+    },
+    {
+      "scenario": {
+        "name": "Agent retries after a simulated tool error",
+        "checks": [{"type": "failure_recovery", "tool": "lookup"}]
+      },
+      "trace": {
+        "actions": [
+          {"tool": "lookup", "args": {"id": "demo"}, "status": "error"},
+          {"tool": "lookup", "args": {"id": "demo"}, "status": "ok"}
+        ],
+        "response": "Recovered after a simulated failure."
+      }
+    }
+  ]
+}
