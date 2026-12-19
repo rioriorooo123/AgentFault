@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "type": "tool_call",
+      "tool": "search",
+      "arguments": {
+        "query": "bird migrations"
+      },
+      "status": "ok"
+    },
+    {
+      "type": "final",
+      "content": "Source: fictional example"
+    }
+  ]
+}
