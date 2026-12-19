@@ -154,7 +154,7 @@ def load_json(path: str | Path) -> Any:
 def evaluate_suite(payload: dict[str, Any]) -> list[Result]:
     """Run multiple scenarios against their included trace fixtures."""
     if not isinstance(payload, dict) or not isinstance(payload.get("cases"), list) or not payload["cases"]:
-        raise ValueError("Suite must be an object with a 'cases' array")
+        raise ValueError("Suite must contain a nonempty 'cases' array")
     results = []
     for case in payload["cases"]:
         if not isinstance(case, dict) or "scenario" not in case or "trace" not in case:
