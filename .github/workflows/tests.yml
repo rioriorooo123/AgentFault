@@ -16,3 +16,4 @@ jobs:
       - run: python -m pip install -e '.[test]'
       - run: python -m pytest -q
       - run: agentfault examples/demo.json
+      - run: agentfault examples/mcp-schema.json
