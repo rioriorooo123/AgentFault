@@ -2,13 +2,19 @@
 
 **Break your AI agent in a reproducible way before it surprises your users.**
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Offline](https://img.shields.io/badge/tests-offline-purple)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Offline](https://img.shields.io/badge/runner-offline-purple) [![Unit tests](https://github.com/rioriorooo123/AgentFault/actions/workflows/tests.yml/badge.svg)](https://github.com/rioriorooo123/AgentFault/actions/workflows/tests.yml)
 
-AgentFault is a tiny **offline-first, deterministic test runner for recorded AI-agent traces**. Write JSON expectations about tool calls, arguments, final responses and simulated tool failures. Check whether a trace meets those expectations without spending tokens or sending private data to a model provider.
+AgentFault is a **deterministic, offline-first test runner for recorded AI-agent traces**. Check required and forbidden tool calls, validate nested JSON arguments against JSON Schema, verify final-response text, and inspect simulated error-retry order. It runs entirely on user-supplied fixtures without sending them to an LLM provider.
 
 It is intended as a beginner-friendly building block for agentic workflows, MCP tool integrations and local-model development.
 
-> **v0.1 is not an autonomous agent, an LLM evaluator, a security scanner, or a working MCP server.** It checks traces that *you supply*. It does not collect real agent runs or guarantee prompt-injection resistance, model correctness, real-world failure recovery or safety. These are development goals and should not be claimed as shipped capabilities.
+> **Scope:** AgentFault validates *supplied recordings*, not live agent executions. JSON Schema validation covers arguments of MCP-style recorded calls, **not full MCP protocol compliance**. Passing checks do not establish AI reliability, prompt-injection resistance, security, or truthfulness. Read-only adapters do not automatically redact secrets.
+
+## See it catch a broken agent
+
+![Animated illustrative AgentFault CLI demo](docs/agentfault-demo.svg)
+
+The animation illustrates two synthetic passing fixtures and one intentionally failing fixture. See the [reproducible terminal walkthrough](docs/DEMO.md).
 
 ## Quick start
 
@@ -40,6 +46,27 @@ Try the **intentional failure**:
 agentfault examples/expected-failure.json
 ```
 
+Try nested MCP-style argument contracts (optional JSON Schema dependency):
+
+```bash
+python -m pip install -e '.[schema]'
+agentfault examples/mcp-schema.json
+```
+
+Open the optional local results dashboard:
+
+```bash
+python -m pip install -e '.[ui]'
+python -m streamlit run agentfault/dashboard.py
+```
+
+Convert a *recorded* generic event stream or Chat Completions tool-call message fixture:
+
+```bash
+agentfault --convert examples/generic-events.json
+agentfault --convert examples/openai-chat-recorded.json --adapter openai-chat
+```
+
 Exit codes: `0` all scenarios passed; `1` assertion failure; `2` invalid suite or file.
 
 ## Supported checks
@@ -48,12 +75,13 @@ Exit codes: `0` all scenarios passed; `1` assertion failure; `2` invalid suite o
 | --- | --- |
 | `must_call` | At least one call with a given tool name appears |
 | `must_not_call` | No call with that tool name appears |
-| `arg_equals` | A given argument equals an expected JSON scalar |
+| `arg_equals` | A given JSON argument equals an expected value |
+| `arg_schema` | Every recorded call for a named tool matches a supplied JSON Schema (optional dependency) |
 | `response_contains` | Case-insensitive string found in final response |
 | `response_excludes` | Case-insensitive string absent from final response |
 | `failure_recovery` | Same tool shows an `error` then later an `ok` action |
 
-The schema is intentionally constrained and does not execute arbitrary Python, JavaScript or shell code from the test suite. The test runner currently supports flat JSON scalar arguments, not nested schemas.
+Input is JSON, not executable code. The runner now supports nested JSON arguments, with optional JSON Schema 2020-12 validation. It does not make real tool calls, capture live traces, or implement an MCP server.
 
 ## Example suite format
 
@@ -82,11 +110,11 @@ Agent demos can be surprisingly fragile: tool selection, argument accuracy, and 
 
 ## Roadmap (not shipped)
 
-1. Adapters that capture tool-call traces from real agent frameworks (including optional MCP clients).
-2. Test fixture generator and anonymized trace recording.
-3. Contract validation for JSON Schema and MCP tools.
-4. Comparison reports for local versus hosted models, based on repeated real runs.
-5. Optional local dashboard and CI integration examples.
+1. ✅ JSON Schema argument checks for MCP-style recorded tool calls (not full MCP compliance).
+2. ✅ Read-only converters for generic events and recorded Chat Completions tool calls (not live capture).
+3. ✅ Optional local Streamlit results dashboard.
+4. ⬜ Live framework trace capture with opt-in sanitization.
+5. ⬜ Full MCP protocol contract validation, real model comparisons, and Ollama adapter.
 
 ## Tests
 
@@ -97,7 +125,7 @@ python -m pytest -q
 
 ## Privacy and scope
 
-The runner reads local JSON files; it does not make external network requests. The code and examples contain **no private conversations or configuration** from any existing AI companion. Model responses and tool traces should be sanitized before being added to a public repository.
+The runner reads local JSON files and makes no LLM or tool-execution calls. The code and examples contain **no private conversations or configuration** from any existing AI companion. The converters do **not** scrub private information: sanitize real recordings before sharing or committing them. [Launch drafts](docs/SHARING.md) are provided for review; no third-party posts have been made.
 
 ## License
 
