@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentfault-local"
+version = "0.1.0"
+description = "Deterministic, offline-first fixtures and contract tests for AI agent tool calls"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "AgentFault contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+agentfault = "agentfault.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentfault*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
