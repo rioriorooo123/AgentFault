@@ -2,7 +2,7 @@
 
 **Break your AI agent in a reproducible way before it surprises your users.**
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Offline](https://img.shields.io/badge/runner-offline-purple) [![Unit tests](https://github.com/rioriorooo123/AgentFault/actions/workflows/tests.yml/badge.svg)](https://github.com/rioriorooo123/AgentFault/actions/workflows/tests.yml)
+[![Latest pre-release](https://img.shields.io/github/v/release/rioriorooo123/AgentFault?include_prereleases&label=pre-release)](https://github.com/rioriorooo123/AgentFault/releases/tag/v0.2.0) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Offline](https://img.shields.io/badge/runner-offline-purple) [![Unit tests](https://github.com/rioriorooo123/AgentFault/actions/workflows/tests.yml/badge.svg)](https://github.com/rioriorooo123/AgentFault/actions/workflows/tests.yml)
 
 AgentFault is a **deterministic, offline-first test runner for recorded AI-agent traces**. Check required and forbidden tool calls, validate nested JSON arguments against JSON Schema, verify final-response text, and inspect simulated error-retry order. It runs entirely on user-supplied fixtures without sending them to an LLM provider.
 
