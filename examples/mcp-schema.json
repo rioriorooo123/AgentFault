@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "scenario": {
+        "name": "MCP-style search arguments pass schema validation",
+        "checks": [
+          {
+            "type": "must_call",
+            "tool": "mcp.search"
+          },
+          {
+            "type": "arg_schema",
+            "tool": "mcp.search",
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "filters": {
+                  "type": "object",
+                  "properties": {
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "sources"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "query",
+                "limit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "trace": {
+        "actions": [
+          {
+            "tool": "mcp.search",
+            "args": {
+              "query": "agents",
+              "limit": 3,
+              "filters": {
+                "sources": [
+                  "docs"
+                ]
+              }
+            },
+            "status": "ok"
+          }
+        ],
+        "response": "Found 3 documents."
+      }
+    }
+  ]
+}
