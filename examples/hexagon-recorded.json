@@ -1,0 +1,8 @@
+{
+  "calls": [
+    {"id": "6d36b3d0-3a82-4872-96b6-9538cd8656e2", "binding": "reports", "operation": "write",
+     "arguments": {"text": "fictional order"}, "state": "completed", "is_error": true},
+    {"id": "da31211e-63ad-49ab-b1ea-ea9f53f98765", "binding": "reports", "operation": "write",
+     "arguments": {"text": "fictional order"}, "state": "completed", "is_error": null}
+  ]
+}
