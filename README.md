@@ -69,6 +69,37 @@ agentfault --convert examples/openai-chat-recorded.json --adapter openai-chat
 
 Exit codes: `0` all scenarios passed; `1` assertion failure; `2` invalid suite or file.
 
+### Check a failed write followed by a successful one
+
+Run this from the checkout with the fictional Hexagon snapshot. It uses only the
+standard library and AgentFault.
+
+```python
+import json
+from pathlib import Path
+from agentfault.adapters import normalize_events
+from agentfault.engine import evaluate
+from examples.hexagon_snapshot import to_events
+
+labels = {("reports", "write"): "save_report"}
+snapshot = json.loads(Path("examples/hexagon-recorded.json").read_text())
+events = to_events(snapshot, labels)
+check = {"type": "failure_recovery", "tool": "save_report"}
+result = evaluate({"name": "Report saved on retry", "checks": [check]}, normalize_events(events))
+assert result.passed
+```
+
+For an existing run, call `export_run(client, run_id, labels)` from the same
+example with an authenticated Hexagon Python SDK 0.3.0 client. It reads
+`client.tool_calls(run_id)` once. Pick a finished run since the snapshot alone
+can't tell you whether more calls will arrive. Keep the raw snapshot private.
+Review the labels before sharing the returned events with `agentfault --convert`.
+
+The example keeps only the public label and outcome of each attempt in ledger
+order. A denied request can count as an error even if the tool never ran.
+Unresolved calls, duplicate IDs and unmapped operations stop the export.
+Arguments and the final response are empty, so skip assertions about their content.
+
 ## Supported checks
 
 | Assertion | What is checked |
